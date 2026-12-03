@@ -114,7 +114,9 @@
   @if defined .wa.nh (@if "%.wa.a%" == "User Name" (@goto :eof))
 @set ".wa.p=%.wa.a%%.wa.sp%"
 @call set ".wa.p=%%.wa.p:~0,%.wa.w1%%%"
-@echo(%.wa.p% %.wa.b%
+@set ".wa.q=%.wa.b%%.wa.sp%"
+@call set ".wa.q=%%.wa.q:~0,%.wa.w2%%%"
+@echo(%.wa.p% %.wa.q%
 @goto :eof
   :wa.rule2
 @call set ".wa.p=%%.wa.eq:~0,%.wa.w1%%% %%.wa.eq:~0,%.wa.w2%%%"
@@ -196,6 +198,7 @@
 @rem   parseCommandLineArgumentsInCallerFrame(commandLine)
 :.argp.parse
 @set ".argp.src=%~f0"&@set ".argp.name=%~n0"&@set ".argp.cli="
+  @if NOT exist "%~f0" (@for %%E in (.cmd .bat) do @if exist "%~f0%%E" @set ".argp.src=%~f0%%E")
   :.argp.parse.init
 @call "%~dp0..\..\.balib\argp\argp.cmd" :.argp.begin
   @if defined .argp.err (@goto .argp.parse.fail)

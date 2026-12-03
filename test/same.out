@@ -1,0 +1,6 @@
+ok where cmd
+ok where /Q cmd
+ok where /Q nope_banix_zz
+ok where notepad.exe
+ok whoami 
+ok whoami /user
